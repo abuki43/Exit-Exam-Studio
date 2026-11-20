@@ -26,18 +26,16 @@ export default async function LandingPage() {
 
   if (!manifest) {
     return (
-      <>
-        <main className="min-h-screen">
-          <LandingHero
-            stats={{
-              departmentCount: 0,
-              examCount: 0,
-              playableQuestionCount: 0,
-            }}
-          />
-        </main>
-        <LandingFooter />
-      </>
+      <main className="min-h-screen">
+        <LandingHero
+          stats={{
+            departmentCount: 0,
+            examCount: 0,
+            playableQuestionCount: 0,
+          }}
+          footer={<LandingFooter />}
+        />
+      </main>
     );
   }
 
@@ -56,19 +54,17 @@ export default async function LandingPage() {
   };
 
   return (
-    <>
-      <main className="min-h-screen">
-        <StructuredData id="landing-page-jsonld" data={websiteSchema} />
-        <StructuredData id="landing-faq-jsonld" data={getLandingFaqSchema()} />
-        <LandingHero
-          stats={{
-            departmentCount: manifest.departments.length,
-            examCount: manifest.stats.examCount,
-            playableQuestionCount: manifest.stats.playableQuestionCount,
-          }}
-        />
-      </main>
-      <LandingFooter />
-    </>
+    <main className="min-h-screen">
+      <StructuredData id="landing-page-jsonld" data={websiteSchema} />
+      <StructuredData id="landing-faq-jsonld" data={getLandingFaqSchema()} />
+      <LandingHero
+        stats={{
+          departmentCount: manifest.departments.length,
+          examCount: manifest.stats.examCount,
+          playableQuestionCount: manifest.stats.playableQuestionCount,
+        }}
+        footer={<LandingFooter />}
+      />
+    </main>
   );
 }

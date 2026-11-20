@@ -2,13 +2,13 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
+import { ArrowRight, Star } from "lucide-react";
 
 import { SiteLogo } from "@/components/branding/site-logo";
-import { Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const fadeUp = {
-  initial: { opacity: 0, y: 18 },
+  initial: { opacity: 0, y: 16 },
   animate: { opacity: 1, y: 0 },
 };
 
@@ -18,15 +18,18 @@ function formatNumber(value: number) {
 
 export function LandingHero({
   stats,
+  footer,
 }: {
   stats: {
     departmentCount: number;
     examCount: number;
     playableQuestionCount: number;
   };
+  footer?: React.ReactNode;
 }) {
   return (
-    <section className="hero-bg relative min-h-[100svh] overflow-hidden">
+    <section className="hero-bg relative min-h-[100svh] overflow-hidden flex flex-col justify-between">
+      {/* Ambient background glow effects */}
       <div className="pointer-events-none absolute inset-0">
         <motion.div
           className="absolute -top-16 right-6 h-56 w-56 rounded-full bg-brand-accent/30 blur-3xl sm:-top-24 sm:right-10 sm:h-72 sm:w-72"
@@ -38,39 +41,50 @@ export function LandingHero({
           animate={{ y: [0, -30, 0], x: [0, 10, 0] }}
           transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
         />
-        <div className="absolute left-1/2 top-1/2 h-[300px] w-[300px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-brand-primary/20 sm:h-[420px] sm:w-[420px] lg:h-[520px] lg:w-[520px]" />
-        <div className="absolute left-1/2 top-1/2 h-[220px] w-[220px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-brand-primary/30 sm:h-[300px] sm:w-[300px] lg:h-[360px] lg:w-[360px]" />
+        {/* Subtle geometric circles (desktop accent) */}
+        <div className="hidden lg:block absolute left-1/2 top-1/2 h-[520px] w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-brand-primary/15" />
+        <div className="hidden lg:block absolute left-1/2 top-1/2 h-[360px] w-[360px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-brand-primary/20" />
       </div>
 
-      <motion.a
-        href="https://github.com/abuki43/Exit-Exam-Studio"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="absolute right-5 top-5 z-20 inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/70 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-primaryDark shadow-sm backdrop-blur transition hover:-translate-y-0.5 hover:border-brand-primary/40 hover:bg-white/90"
-        initial={{ opacity: 0, y: -6 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 0.4 }}
-      >
-        <Star className="h-3 w-3 fill-brand-accent text-brand-accent" aria-hidden="true" />
-        Rate us on GitHub
-      </motion.a>
+      {/* Top Navigation Header Row */}
+      <header className="relative z-20 flex items-center justify-between px-5 pt-4 sm:px-8 sm:pt-6">
+        <Link href="/" className="flex items-center gap-2.5 transition opacity-90 hover:opacity-100">
+          <SiteLogo size="sm" showWordmark={false} />
+          <span className="font-display text-base font-bold tracking-tight text-brand-primaryDark sm:text-lg">
+            Exit Exam Studio
+          </span>
+        </Link>
 
-      <div className="mx-auto grid min-h-[100svh] max-w-6xl grid-cols-1 items-start gap-8 px-5 pb-14 pt-16 sm:items-center sm:gap-10 sm:px-6 sm:py-16 lg:grid-cols-[1.1fr_0.9fr]">
-        <div className="relative z-10 space-y-5 sm:space-y-6">
+        <motion.a
+          href="https://github.com/abuki43/Exit-Exam-Studio"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1.5 rounded-full border border-black/10 bg-white/80 px-3 py-1.5 text-[11px] font-semibold tracking-wider text-brand-primaryDark shadow-sm backdrop-blur transition hover:-translate-y-0.5 hover:border-brand-primary/40 hover:bg-white"
+          initial={{ opacity: 0, y: -6 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+        >
+          <Star className="h-3 w-3 fill-brand-accent text-brand-accent" aria-hidden="true" />
+          <span>Rate on GitHub</span>
+        </motion.a>
+      </header>
+
+      {/* Hero Content Container */}
+      <div className="relative z-10 mx-auto my-auto grid w-full max-w-6xl grid-cols-1 items-center gap-8 px-5 py-8 sm:px-8 sm:py-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12">
+        {/* Main Hero Message */}
+        <div className="space-y-4 sm:space-y-6 text-left">
           <motion.div
-            className="flex flex-wrap items-center gap-4 text-xs uppercase tracking-[0.35em] text-brand-primary/70"
+            className="inline-flex items-center gap-2 rounded-full border border-brand-primary/20 bg-brand-primary/5 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.25em] text-brand-primary"
             initial="initial"
             animate="animate"
             variants={fadeUp}
             transition={{ duration: 0.6 }}
           >
-            {/* <span className="h-px w-10 bg-brand-primary/40" /> */}
-            <SiteLogo size="md" showWordmark={false} />
-            Practice Exit Exam.
+            PRACTICE EXIT EXAM.
           </motion.div>
 
           <motion.h1
-            className="font-display text-balance text-4xl leading-tight text-brand-primaryDark sm:text-5xl md:text-6xl"
+            className="font-display text-balance text-3xl font-bold leading-[1.15] text-brand-primaryDark sm:text-5xl md:text-6xl"
             initial="initial"
             animate="animate"
             variants={fadeUp}
@@ -80,7 +94,7 @@ export function LandingHero({
           </motion.h1>
 
           <motion.p
-            className="max-w-[26rem] text-base text-black/70 sm:max-w-xl md:text-lg"
+            className="max-w-[28rem] text-sm leading-relaxed text-black/75 sm:max-w-xl sm:text-base md:text-lg"
             initial="initial"
             animate="animate"
             variants={fadeUp}
@@ -91,45 +105,95 @@ export function LandingHero({
           </motion.p>
 
           <motion.div
+            className="pt-1 sm:pt-2"
             initial="initial"
             animate="animate"
             variants={fadeUp}
             transition={{ duration: 0.7, delay: 0.3 }}
           >
-            <Button asChild variant="primary" className="w-full px-6 py-3 text-base sm:w-auto">
-              <Link href="/departments" prefetch={false}>
-                Get Started
+            <Button
+              asChild
+              variant="primary"
+              className="w-full px-7 py-3.5 text-base font-semibold shadow-md sm:w-auto"
+            >
+              <Link href="/departments" prefetch={false} className="inline-flex items-center justify-center gap-2">
+                <span>Get Started</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </Button>
           </motion.div>
 
           <motion.p
-            className="text-xs uppercase tracking-[0.25em] text-brand-primary/60"
+            className="text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-primary/60 sm:text-xs"
+            initial="initial"
+            animate="animate"
+            variants={fadeUp}
+            transition={{ duration: 0.7, delay: 0.35 }}
+          >
+            100% free · No login · Resume anytime
+          </motion.p>
+
+          {/* Minimal Platform Proof Stats Row */}
+          <motion.div
+            className="grid grid-cols-3 gap-2 pt-4 border-t border-brand-primary/10 max-w-md sm:gap-4 sm:pt-6"
             initial="initial"
             animate="animate"
             variants={fadeUp}
             transition={{ duration: 0.7, delay: 0.4 }}
           >
-            100% free · No login · Resume anytime
-          </motion.p>
+            <div>
+              <div className="font-display text-xl font-bold text-brand-primaryDark sm:text-2xl">
+                {stats.departmentCount > 0 ? stats.departmentCount : "49"}
+              </div>
+              <div className="text-[11px] font-medium text-black/60 sm:text-xs">
+                Departments
+              </div>
+            </div>
+            <div className="border-x border-brand-primary/10 px-2 sm:px-4">
+              <div className="font-display text-xl font-bold text-brand-primaryDark sm:text-2xl">
+                {stats.examCount > 0 ? `${stats.examCount}+` : "96+"}
+              </div>
+              <div className="text-[11px] font-medium text-black/60 sm:text-xs">
+                Exam Sets
+              </div>
+            </div>
+            <div>
+              <div className="font-display text-xl font-bold text-brand-primaryDark sm:text-2xl">
+                {stats.playableQuestionCount > 0
+                  ? `${formatNumber(stats.playableQuestionCount)}+`
+                  : "9,200+"}
+              </div>
+              <div className="text-[11px] font-medium text-black/60 sm:text-xs">
+                Questions
+              </div>
+            </div>
+          </motion.div>
         </div>
 
+        {/* Desktop-Only Editorial Illustration (Hidden on mobile to eliminate clutter) */}
         <motion.div
-          className="relative z-10 flex h-[260px] w-full items-center justify-center sm:h-[300px] lg:h-[420px]"
+          className="relative z-10 hidden lg:flex h-[380px] w-full items-center justify-center"
           initial={{ opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8, delay: 0.2 }}
         >
-          <div className="absolute h-[210px] w-[210px] rounded-full border border-brand-primary/30 sm:h-[250px] sm:w-[250px] lg:h-[340px] lg:w-[340px]" />
-          <div className="absolute h-[150px] w-[150px] rotate-45 rounded-[40px] border border-brand-primary/20 sm:h-[190px] sm:w-[190px] lg:h-[250px] lg:w-[250px]" />
-          <div className="absolute h-16 w-16 rounded-full border border-brand-accent/70 bg-brand-accent/40 sm:h-20 sm:w-20 lg:h-24 lg:w-24" />
+          <div className="absolute h-[300px] w-[300px] rounded-full border border-brand-primary/25" />
+          <div className="absolute h-[220px] w-[220px] rotate-45 rounded-[40px] border border-brand-primary/20" />
+          <div className="absolute h-20 w-20 rounded-full border border-brand-accent/70 bg-brand-accent/40" />
           <div className="text-center">
             <p className="text-xs uppercase tracking-[0.5em] text-brand-primary/60">Ethiopian</p>
-            <p className="font-display text-4xl text-brand-primaryDark sm:text-5xl lg:text-6xl">Exit Exam</p>
+            <p className="font-display text-5xl text-brand-primaryDark">Exit Exam</p>
             <p className="mt-2 text-xs text-black/60">Practice · Test · Review</p>
           </div>
         </motion.div>
       </div>
+
+      {/* Footer / bottom container */}
+      {footer ? (
+        <div className="relative z-20 w-full">{footer}</div>
+      ) : (
+        <div className="h-6 sm:h-8" />
+      )}
     </section>
   );
 }

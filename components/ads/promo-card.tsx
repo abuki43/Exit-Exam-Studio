@@ -242,8 +242,9 @@ export function PromoCard({
     <aside
       aria-label="Promotions"
       className={cn(
-        "fixed bottom-14 z-40 w-[min(236px,calc(100vw-3.5rem))] sm:bottom-16 sm:w-[320px]",
-        position === "bottom-left" ? "left-3 sm:left-6" : "right-3 sm:right-6",
+        "fixed z-40",
+        "bottom-3 left-4 right-4 max-w-[360px] mx-auto sm:mx-0 sm:bottom-16 sm:w-[320px] sm:max-w-none",
+        position === "bottom-left" ? "sm:left-6 sm:right-auto" : "sm:right-6 sm:left-auto",
       )}
       onMouseEnter={() => setInteracting(true)}
       onMouseLeave={() => setInteracting(false)}
@@ -274,8 +275,46 @@ export function PromoCard({
           </div>
         )}
 
-        {/* Inner card content */}
-        <div className="relative w-full overflow-hidden rounded-[calc(1rem-1.5px)] bg-white/95 backdrop-blur">
+        {/* Mobile View: Compact 2-Line Pill (< sm) */}
+        <div className="relative flex sm:hidden items-center justify-between gap-2.5 rounded-[calc(1rem-1.5px)] bg-white/95 px-3 py-2 backdrop-blur">
+          <a
+            href={activePromo.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={handleLinkClick}
+            className="flex flex-1 items-center gap-2.5 min-w-0"
+          >
+            <div className="relative shrink-0">
+              <PromoIcon kind={activePromo.icon} />
+              <span className="absolute -right-0.5 -top-0.5 flex h-2.5 w-2.5" title="Live update">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-80" />
+                <span className="relative inline-flex h-2.5 w-2.5 rounded-full border border-white bg-emerald-500 shadow-sm" />
+              </span>
+            </div>
+            <div className="min-w-0 flex-1">
+              {activePromo.eyebrow && (
+                <p className="font-ethiopic text-[11px] font-semibold text-brand-primary leading-tight truncate">
+                  {activePromo.eyebrow}
+                </p>
+              )}
+              <div className="flex items-center gap-1">
+                <span className="font-display text-[13px] font-bold text-brand-primaryDark truncate">
+                  {activePromo.title}
+                </span>
+                <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-brand-primary" aria-hidden="true" />
+              </div>
+            </div>
+          </a>
+
+          <div className="flex items-center gap-1 shrink-0">
+            <ControlButton label="Dismiss promotions" onClick={handleDismiss}>
+              <X className="h-4 w-4" aria-hidden="true" />
+            </ControlButton>
+          </div>
+        </div>
+
+        {/* Desktop View: Full Rotating Card (>= sm) */}
+        <div className="relative hidden sm:block w-full overflow-hidden rounded-[calc(1rem-1.5px)] bg-white/95 backdrop-blur">
           <div className="relative p-3.5 sm:p-4">
             <div className="absolute right-2 top-2 z-10 flex items-center gap-1">
               <ControlButton label="Dismiss promotions" onClick={handleDismiss}>
