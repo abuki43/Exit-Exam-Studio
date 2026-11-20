@@ -1,9 +1,10 @@
 import "@/app/globals.css";
 
 import type { Metadata } from "next";
-import { Fraunces, Manrope } from "next/font/google";
+import { Fraunces, Manrope, Noto_Sans_Ethiopic } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { PromoCard } from "@/components/ads/promo-card";
 import { SiteJsonLd } from "@/components/seo/site-jsonld";
 import { absoluteUrl, siteConfig } from "@/lib/seo/site";
 import Script from "next/script";
@@ -18,6 +19,13 @@ const manrope = Manrope({
   subsets: ["latin"],
   variable: "--font-body",
   display: "swap",
+});
+
+const ethiopic = Noto_Sans_Ethiopic({
+  subsets: ["ethiopic"],
+  variable: "--font-ethiopic",
+  display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -71,14 +79,20 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-ET" className={`${fraunces.variable} ${manrope.variable}`}>
+    <html lang="en-ET" className={`${fraunces.variable} ${manrope.variable} ${ethiopic.variable}`}>
       <body className="page-shell relative">
         {children}
+        <PromoCard />
         <SiteJsonLd />
         <Analytics />
         <SpeedInsights />
       </body>
       <Script src="https://scripts.simpleanalyticscdn.com/latest.js" />
+      <Script
+        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9382356610653062"
+        crossOrigin="anonymous"
+        strategy="afterInteractive"
+      />
     </html>
   );
 }
