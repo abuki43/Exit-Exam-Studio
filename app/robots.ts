@@ -7,7 +7,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/history", "/api/"],
+        disallow: ["/history", "/api/", "/blog/"],
       },
     ],
     host: siteConfig.url,

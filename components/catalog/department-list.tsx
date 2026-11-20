@@ -48,6 +48,7 @@ export function DepartmentList({ departments }: { departments: DepartmentMeta[] 
               <Link
                 key={dept.slug}
                 href={`/departments/${dept.slug}`}
+                prefetch={false}
                 className="group rounded-3xl border border-black/10 bg-white/70 p-6 transition hover:-translate-y-1 hover:border-brand-primary/30 hover:shadow-[0_30px_80px_-50px_rgba(78,47,32,0.5)]"
               >
                 <div className="flex items-center justify-between">

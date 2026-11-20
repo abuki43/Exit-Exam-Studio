@@ -50,6 +50,7 @@ export function HistoryPageClient() {
                   </span>
                   <Link
                     href={`/exam/${attempt.examId}?review=${attempt.attemptId}`}
+                    prefetch={false}
                     className="rounded-full border border-brand-primary px-4 py-2 text-xs font-semibold text-brand-primary"
                   >
                     Review

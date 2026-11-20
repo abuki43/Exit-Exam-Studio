@@ -76,6 +76,7 @@ export function SiteLogo({ linked = false, ...props }: SiteLogoProps) {
   return (
     <Link
       href="/"
+      prefetch={false}
       aria-label="Go to Ethiopian Exit Exam Studio home"
       className="inline-flex rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary/40 focus-visible:ring-offset-2"
     >

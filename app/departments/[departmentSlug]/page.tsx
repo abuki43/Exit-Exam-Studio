@@ -61,7 +61,11 @@ export default async function DepartmentPage({
         <main className="flex-1">
           <div className="mx-auto max-w-4xl px-6 py-16">
             <h1 className="text-2xl font-semibold text-brand-primaryDark">Department not found</h1>
-            <Link href="/departments" className="mt-4 inline-flex text-sm text-brand-primary">
+            <Link
+              href="/departments"
+              prefetch={false}
+              className="mt-4 inline-flex text-sm text-brand-primary"
+            >
               Back to departments
             </Link>
           </div>

@@ -26,6 +26,7 @@ export function PageHeader({
         {backHref ? (
           <Link
             href={backHref}
+            prefetch={false}
             className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/70 px-3 py-1 font-semibold text-brand-primary transition hover:-translate-y-0.5 hover:border-brand-primary/40"
           >
             <span className="text-base">←</span>

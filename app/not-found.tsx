@@ -5,7 +5,7 @@ export default function NotFound() {
     <div className="mx-auto max-w-4xl px-6 py-16">
       <h1 className="text-3xl font-semibold text-brand-primaryDark">Page not found</h1>
       <p className="mt-2 text-sm text-black/60">The page you requested could not be found.</p>
-      <Link href="/" className="mt-4 inline-flex text-sm text-brand-primary">
+      <Link href="/" prefetch={false} className="mt-4 inline-flex text-sm text-brand-primary">
         Back to home
       </Link>
     </div>

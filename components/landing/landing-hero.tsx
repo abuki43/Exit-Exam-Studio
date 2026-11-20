@@ -97,7 +97,9 @@ export function LandingHero({
             transition={{ duration: 0.7, delay: 0.3 }}
           >
             <Button asChild variant="primary" className="w-full px-6 py-3 text-base sm:w-auto">
-              <Link href="/departments">Get Started</Link>
+              <Link href="/departments" prefetch={false}>
+                Get Started
+              </Link>
             </Button>
           </motion.div>
 
