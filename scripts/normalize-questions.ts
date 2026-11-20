@@ -30,7 +30,8 @@ const schemaVersion = 1;
 
 function readQuestionFiles(): string[] {
   if (!fs.existsSync(QUESTIONS_ROOT)) {
-    throw new Error("Questions folder not found.");
+    console.warn("Questions folder not found. Skipping normalization step as it relies on pre-generated data.");
+    return [];
   }
 
   const files: string[] = [];
@@ -290,6 +291,11 @@ function copyImages() {
 }
 
 function main() {
+  if (!fs.existsSync(QUESTIONS_ROOT)) {
+    console.warn("Questions folder not found. Skipping normalization step to preserve pre-generated data.");
+    return;
+  }
+
   ensureDir(EXAMS_DIR);
   ensureDir(REPORTS_DIR);
 

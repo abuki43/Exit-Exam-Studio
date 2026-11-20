@@ -1,0 +1,13 @@
+# External PDFs and source documents (not needed for website build)
+external/
+
+# Raw questions source (production uses pre-generated datasets in generated/)
+<!-- Questions/ -->
+
+# Tests & Playwright artifacts
+tests/
+playwright-report/
+test-results/
+
+# Documentation
+MODELS.md
