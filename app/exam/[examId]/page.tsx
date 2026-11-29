@@ -45,8 +45,19 @@ export async function generateMetadata({
   });
 }
 
-export default async function ExamPage({ params }: { params: Promise<{ examId: string }> }) {
+import type { ExamMode } from "@/lib/exam/types";
+
+export default async function ExamPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ examId: string }>;
+  searchParams?: Promise<{ [key: string]: string | string[] | undefined }>;
+}) {
   const { examId } = await params;
+  const sp = searchParams ? await searchParams : undefined;
+  const modeParam = typeof sp?.mode === "string" ? (sp.mode as ExamMode) : undefined;
+  const reviewParam = typeof sp?.review === "string" ? sp.review : undefined;
   const dataset = await readExamDataset(examId);
 
   if (!dataset) {
@@ -132,12 +143,35 @@ export default async function ExamPage({ params }: { params: Promise<{ examId: s
         <section className="page-section">
           <Suspense
             fallback={
-              <div className="mx-auto max-w-5xl rounded-3xl border border-black/10 bg-white/70 p-6 text-sm text-black/60">
-                Loading the exam interface...
+              <div className="mx-auto max-w-5xl rounded-3xl border border-black/10 bg-white/80 p-8 space-y-4">
+                <h2 className="font-display text-xl font-bold text-brand-primaryDark">
+                  {dataset.meta.departmentName} ({dataset.meta.displayYear}) Exit Exam Session
+                </h2>
+                <p className="text-sm text-black/70 leading-relaxed">
+                  Interactive practice set with {dataset.meta.playableQuestionCount} multiple-choice questions aligned with Ethiopian higher education competency standards.
+                </p>
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-4 border-t border-black/10 text-xs">
+                  <div>
+                    <span className="text-black/50 block font-medium">Total Questions</span>
+                    <span className="font-bold text-brand-primaryDark text-base">{dataset.meta.playableQuestionCount} MCQs</span>
+                  </div>
+                  <div>
+                    <span className="text-black/50 block font-medium">Standard Time Allowance</span>
+                    <span className="font-bold text-brand-primaryDark text-base">180 Minutes</span>
+                  </div>
+                  <div>
+                    <span className="text-black/50 block font-medium">Passing Threshold</span>
+                    <span className="font-bold text-brand-primaryDark text-base">50% Minimum</span>
+                  </div>
+                </div>
               </div>
             }
           >
-            <ExamClient dataset={dataset} />
+            <ExamClient
+              dataset={dataset}
+              initialMode={modeParam}
+              reviewAttemptId={reviewParam}
+            />
           </Suspense>
         </section>
       </main>

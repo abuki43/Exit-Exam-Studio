@@ -3,7 +3,6 @@
 import dynamic from "next/dynamic";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useEffect, useMemo, useState, useCallback } from "react";
-import { useSearchParams } from "next/navigation";
 
 import type { ExamDataset, ExamMode, PersistedAttempt, PersistedSession } from "@/lib/exam/types";
 import { Button } from "@/components/ui/button";
@@ -40,10 +39,19 @@ const Confetti = dynamic(() => import("react-confetti"), { ssr: false });
 
 type ExamState = "selecting" | "exam" | "results" | "review";
 
-export function ExamClient({ dataset }: { dataset: ExamDataset }) {
-  const searchParams = useSearchParams();
-  const initialMode = (searchParams.get("mode") as ExamMode) || "practice";
-  const reviewAttemptId = searchParams.get("review");
+export interface ExamClientProps {
+  dataset: ExamDataset;
+  initialMode?: ExamMode;
+  reviewAttemptId?: string | null;
+}
+
+export function ExamClient({
+  dataset,
+  initialMode: propInitialMode,
+  reviewAttemptId: propReviewAttemptId,
+}: ExamClientProps) {
+  const initialMode = propInitialMode || "practice";
+  const reviewAttemptId = propReviewAttemptId || null;
 
   const playableQuestions = useMemo(
     () => dataset.questions.filter((question) => question.isValid),
@@ -114,10 +122,10 @@ export function ExamClient({ dataset }: { dataset: ExamDataset }) {
 
   useEffect(() => {
     const prefs = readPreferences();
-    if (!searchParams.get("mode")) {
+    if (!propInitialMode) {
       setMode(prefs.defaultMode);
     }
-  }, [searchParams]);
+  }, [propInitialMode]);
 
   useEffect(() => {
     if (reviewAttemptId) {

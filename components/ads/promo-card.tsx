@@ -29,16 +29,6 @@ const PROMOS: Promo[] = [
     href: "https://t.me/exitexamstudio1",
     icon: "community",
   },
-  {
-    id: "adera-usdt",
-    eyebrow: "USDT መግዛት ይፈልጋሉ?",
-    title: "Buy USDT easily",
-    body: "Top up USDT in minutes with our simple, trusted Telegram bot.",
-    amharic: "በቀላሉ USDT ይግዙ",
-    cta: "Open @AderaUSDTBot",
-    href: "https://t.me/AderaUSDTBot",
-    icon: "bot",
-  },
 ];
 
 const ROTATION_MS = 8000;

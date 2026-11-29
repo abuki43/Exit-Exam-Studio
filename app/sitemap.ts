@@ -18,9 +18,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     lastModified,
   }));
 
+  const staticRoutes = [
+    "",
+    "/departments",
+    "/about",
+    "/contact",
+    "/privacy-policy",
+    "/terms",
+    "/disclaimer",
+  ].map((route) => ({
+    url: `${baseUrl}${route}`,
+    lastModified,
+  }));
+
   return [
-    { url: baseUrl, lastModified },
-    { url: `${baseUrl}/departments`, lastModified },
+    ...staticRoutes,
     ...departmentEntries,
     ...examEntries,
   ];

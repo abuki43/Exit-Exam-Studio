@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 
 import { LandingHero } from "@/components/landing/landing-hero";
-import { getLandingFaqSchema } from "@/components/landing/landing-seo-sections";
+import { LandingContentSections, getLandingFaqSchema } from "@/components/landing/landing-seo-sections";
 import { StructuredData } from "@/components/seo/structured-data";
 import { LandingFooter } from "@/components/landing/landing-footer";
 import { readManifest } from "@/lib/data/generated";
@@ -26,15 +26,15 @@ export default async function LandingPage() {
 
   if (!manifest) {
     return (
-      <main className="min-h-screen">
+      <main className="min-h-screen flex flex-col">
         <LandingHero
           stats={{
             departmentCount: 0,
             examCount: 0,
             playableQuestionCount: 0,
           }}
-          footer={<LandingFooter />}
         />
+        <LandingFooter />
       </main>
     );
   }
@@ -54,7 +54,7 @@ export default async function LandingPage() {
   };
 
   return (
-    <main className="min-h-screen">
+    <main className="min-h-screen flex flex-col">
       <StructuredData id="landing-page-jsonld" data={websiteSchema} />
       <StructuredData id="landing-faq-jsonld" data={getLandingFaqSchema()} />
       <LandingHero
@@ -63,8 +63,9 @@ export default async function LandingPage() {
           examCount: manifest.stats.examCount,
           playableQuestionCount: manifest.stats.playableQuestionCount,
         }}
-        footer={<LandingFooter />}
       />
+      <LandingContentSections manifest={manifest} />
+      <LandingFooter />
     </main>
   );
 }
