@@ -105,21 +105,22 @@ const customDepartmentData: Record<string, Partial<DepartmentGuide>> = {
       "Review statutory definitions, burden of proof, and evidentiary admissibility rules.",
     ],
   },
-  medicine: {
+  nursing: {
     overview:
-      "The Medicine Exit Examination assesses graduating medical doctors on clinical competencies across Internal Medicine, Surgery, Pediatrics, Obstetrics & Gynecology, and Public Health. The examination ensures clinical reasoning, diagnostic skills, and patient safety adherence before medical internship or licensing.",
+      "The Nursing National Exit Examination assesses graduating BSc Nursing students on core clinical nursing competencies across Medical-Surgical Nursing, Maternal and Child Health, Pediatrics, Mental Health, Community Health Nursing, and Nursing Ethics. Aligned with Ministry of Education (MoE) standards, the exam verifies clinical judgment, patient safety, and evidence-based care readiness prior to graduation.",
     coreCompetencies: [
-      "Internal Medicine (Cardiology, Pulmonology, Infectious Diseases, Nephrology)",
-      "General Surgery & Emergency Trauma Management",
-      "Pediatrics & Child Health (Neonatology, IMNCI, Nutrition, Immunization)",
-      "Obstetrics & Gynecology (Antenatal Care, Labor Management, Family Planning)",
-      "Public Health, Epidemiology & Community Medicine",
+      "Medical-Surgical Nursing (Cardiovascular, Respiratory, Endocrine, and Renal Care)",
+      "Maternal, Reproductive & Obstetric Nursing (Antenatal, Intrapartum, Postnatal Care)",
+      "Pediatric & Child Health Nursing (IMNCI, Growth & Development, Immunization)",
+      "Pharmacology, Fluid & Electrolyte Balance, and Safe Medication Administration",
+      "Community Health Nursing, Epidemiology & Disease Prevention",
+      "Mental Health, Psychiatric Nursing & Professional Nursing Ethics",
     ],
     studyTips: [
-      "Focus on common Ethiopian endemic conditions (Malaria, Tuberculosis, HIV/AIDS, Leishmaniasis).",
-      "Review WHO / Ethiopian national clinical treatment guidelines and emergency algorithms.",
-      "Practice differential diagnosis and stepwise investigation strategies for common clinical presentations.",
-      "Review pharmacology, adverse effects, and drug contraindications for frontline medications.",
+      "Prioritize patient safety frameworks (ABCDE assessment, infection prevention, and triage priorities).",
+      "Review Ethiopian national clinical guidelines for common conditions such as malaria, tuberculosis, HIV/AIDS, and maternal emergencies.",
+      "Master dosage calculations, IV drip rates, and high-alert medication adverse effects and contraindications.",
+      "Practice interpreting clinical case scenarios using the nursing process (Assessment, Diagnosis, Planning, Implementation, Evaluation).",
     ],
   },
 };

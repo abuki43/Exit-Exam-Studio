@@ -78,7 +78,7 @@ export function LandingContentSections({ manifest }: { manifest?: Manifest | nul
               Select Your Department
             </h3>
             <p className="text-xs text-black/70 leading-relaxed">
-              Choose from 49+ accredited Ethiopian university degree programs ranging from Computer Science and Medicine to Economics and Law.
+              Choose from 49+ accredited Ethiopian university degree programs ranging from Computer Science and Nursing to Economics and Law.
             </p>
           </div>
 

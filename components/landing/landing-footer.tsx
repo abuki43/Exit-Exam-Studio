@@ -7,7 +7,7 @@ const topDepartments = [
   { name: "Mechanical Engineering", href: "/departments/mechanical-engineering" },
   { name: "Economics", href: "/departments/economics" },
   { name: "Civil Engineering", href: "/departments/civil-engineering" },
-  { name: "Medicine", href: "/departments/medicine" },
+  { name: "Nursing", href: "/departments/nursing" },
   { name: "Accounting & Finance", href: "/departments/accounting-and-finance" },
 ];
 

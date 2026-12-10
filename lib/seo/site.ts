@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const siteConfig = {
   name: "Ethiopian Exit Exam Studio",
   shortName: "Exit Exam Studio",
-  url: "https://exitexamstudio.app",
+  url: "https://www.exitexamstudio.app",
   description:
     "Free Ethiopian exit exam practice with past papers, instant feedback, department-based browsing, and realistic test mode for university students.",
   locale: "en_ET",
