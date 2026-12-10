@@ -177,6 +177,13 @@ export function ModeSelectScreen({
             ? "Start Test (No Timer)"
             : "Start Practice"}
         </button>
+
+        <p className="text-center text-xs text-black/55">
+          Prefer reading without a timer?{" "}
+          <a href="#study-sheet" className="font-semibold text-brand-primary hover:underline">
+            Browse all {questionCount} questions &amp; explanations below ↓
+          </a>
+        </p>
       </div>
     </div>
   );

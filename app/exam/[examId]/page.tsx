@@ -1,12 +1,19 @@
 import { Metadata } from "next";
-import Link from "next/link";
+import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
 import { StructuredData } from "@/components/seo/structured-data";
 import { ExamClient } from "@/components/exam/exam-client";
+import { ExamStudySheet } from "@/components/exam/exam-study-sheet";
 import { LandingFooter } from "@/components/landing/landing-footer";
 import { PageHeader } from "@/components/ui/page-header";
-import { getExamMetaById, readExamDataset, readManifest } from "@/lib/data/generated";
+import {
+  getDepartmentBySlug,
+  getExamMetaById,
+  readExamDataset,
+  readManifest,
+} from "@/lib/data/generated";
+import type { ExamMode } from "@/lib/exam/types";
 import { absoluteUrl, buildPageMetadata } from "@/lib/seo/site";
 
 export const revalidate = 86400;
@@ -35,17 +42,16 @@ export async function generateMetadata({
 
   return buildPageMetadata({
     title: `${exam.departmentName} ${exam.displayYear}${exam.variant === "model" ? " Model" : ""} Exit Exam`,
-    description: `Practice the ${exam.departmentName} ${exam.displayYear}${exam.variant === "model" ? " model" : ""} Ethiopian exit exam with ${exam.playableQuestionCount} playable questions.`,
+    description: `Practice and review the ${exam.departmentName} ${exam.displayYear}${exam.variant === "model" ? " model" : ""} Ethiopian exit exam with ${exam.playableQuestionCount} questions, answer keys, and worked explanations.`,
     path: `/exam/${exam.examId}`,
     keywords: [
       `${exam.departmentName} ${exam.displayYear} exit exam`,
       `${exam.departmentName} exit exam questions`,
+      `${exam.departmentName} exit exam answers and explanations`,
       `${exam.departmentName} Ethiopian exit exam practice`,
     ],
   });
 }
-
-import type { ExamMode } from "@/lib/exam/types";
 
 export default async function ExamPage({
   params,
@@ -61,24 +67,13 @@ export default async function ExamPage({
   const dataset = await readExamDataset(examId);
 
   if (!dataset) {
-    return (
-      <div className="page-bg min-h-screen flex flex-col">
-        <main className="flex-1">
-          <div className="mx-auto max-w-4xl px-6 py-16">
-            <h1 className="text-2xl font-semibold text-brand-primaryDark">Exam not found</h1>
-            <Link
-              href="/departments"
-              prefetch={false}
-              className="mt-4 inline-flex text-sm text-brand-primary"
-            >
-              Back to departments
-            </Link>
-          </div>
-        </main>
-        <LandingFooter />
-      </div>
-    );
+    notFound();
   }
+
+  const departmentData = await getDepartmentBySlug(dataset.meta.departmentSlug);
+  const siblingExams = (departmentData?.exams ?? []).filter(
+    (exam) => exam.examId !== dataset.meta.examId
+  );
 
   const label = `${dataset.meta.departmentName} / ${dataset.meta.displayYear}${
     dataset.meta.variant === "model" ? " Model" : ""
@@ -173,6 +168,8 @@ export default async function ExamPage({
               reviewAttemptId={reviewParam}
             />
           </Suspense>
+
+          <ExamStudySheet dataset={dataset} siblingExams={siblingExams} />
         </section>
       </main>
       <LandingFooter />
