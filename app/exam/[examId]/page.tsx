@@ -4,15 +4,9 @@ import { Suspense } from "react";
 
 import { StructuredData } from "@/components/seo/structured-data";
 import { ExamClient } from "@/components/exam/exam-client";
-import { ExamStudySheet } from "@/components/exam/exam-study-sheet";
 import { LandingFooter } from "@/components/landing/landing-footer";
 import { PageHeader } from "@/components/ui/page-header";
-import {
-  getDepartmentBySlug,
-  getExamMetaById,
-  readExamDataset,
-  readManifest,
-} from "@/lib/data/generated";
+import { getExamMetaById, readExamDataset, readManifest } from "@/lib/data/generated";
 import type { ExamMode } from "@/lib/exam/types";
 import { absoluteUrl, buildPageMetadata } from "@/lib/seo/site";
 
@@ -40,17 +34,25 @@ export async function generateMetadata({
     });
   }
 
-  return buildPageMetadata({
-    title: `${exam.departmentName} ${exam.displayYear}${exam.variant === "model" ? " Model" : ""} Exit Exam`,
-    description: `Practice and review the ${exam.departmentName} ${exam.displayYear}${exam.variant === "model" ? " model" : ""} Ethiopian exit exam with ${exam.playableQuestionCount} questions, answer keys, and worked explanations.`,
-    path: `/exam/${exam.examId}`,
-    keywords: [
-      `${exam.departmentName} ${exam.displayYear} exit exam`,
-      `${exam.departmentName} exit exam questions`,
-      `${exam.departmentName} exit exam answers and explanations`,
-      `${exam.departmentName} Ethiopian exit exam practice`,
-    ],
-  });
+  return {
+    ...buildPageMetadata({
+      title: `${exam.departmentName} ${exam.displayYear}${exam.variant === "model" ? " Model" : ""} Exit Exam`,
+      description: `Interactive ${exam.departmentName} ${exam.displayYear}${exam.variant === "model" ? " model" : ""} Ethiopian exit exam simulator with ${exam.playableQuestionCount} playable questions.`,
+      path: `/exam/${exam.examId}`,
+      keywords: [
+        `${exam.departmentName} ${exam.displayYear} exit exam`,
+        `${exam.departmentName} exit exam practice`,
+      ],
+    }),
+    robots: {
+      index: false,
+      follow: true,
+      googleBot: {
+        index: false,
+        follow: true,
+      },
+    },
+  };
 }
 
 export default async function ExamPage({
@@ -69,11 +71,6 @@ export default async function ExamPage({
   if (!dataset) {
     notFound();
   }
-
-  const departmentData = await getDepartmentBySlug(dataset.meta.departmentSlug);
-  const siblingExams = (departmentData?.exams ?? []).filter(
-    (exam) => exam.examId !== dataset.meta.examId
-  );
 
   const label = `${dataset.meta.departmentName} / ${dataset.meta.displayYear}${
     dataset.meta.variant === "model" ? " Model" : ""
@@ -166,10 +163,9 @@ export default async function ExamPage({
               dataset={dataset}
               initialMode={modeParam}
               reviewAttemptId={reviewParam}
+              studyHref={`/exam/${dataset.meta.examId}/study`}
             />
           </Suspense>
-
-          <ExamStudySheet dataset={dataset} siblingExams={siblingExams} />
         </section>
       </main>
       <LandingFooter />

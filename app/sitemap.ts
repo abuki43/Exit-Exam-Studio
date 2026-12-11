@@ -9,7 +9,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const lastModified = manifest ? new Date(manifest.generatedAt) : new Date();
 
   const examEntries = (manifest?.exams ?? []).map((exam) => ({
-    url: `${baseUrl}/exam/${exam.examId}`,
+    url: `${baseUrl}/exam/${exam.examId}/study`,
     lastModified,
   }));
 

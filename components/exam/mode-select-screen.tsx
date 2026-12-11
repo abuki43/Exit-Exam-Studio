@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { cn } from "@/lib/utils/cn";
 import { formatDuration } from "@/lib/utils/time";
@@ -9,6 +10,7 @@ interface ModeSelectScreenProps {
   questionCount: number;
   defaultMode: ExamMode;
   onStart: (mode: ExamMode, timerEnabled: boolean, timerDuration: number) => void;
+  studyHref?: string;
 }
 
 const TIMER_OPTIONS = [
@@ -29,6 +31,7 @@ export function ModeSelectScreen({
   questionCount,
   defaultMode,
   onStart,
+  studyHref,
 }: ModeSelectScreenProps) {
   const [mode, setMode] = useState<ExamMode>(defaultMode);
   const [timerEnabled, setTimerEnabled] = useState(mode === "test");
@@ -178,12 +181,18 @@ export function ModeSelectScreen({
             : "Start Practice"}
         </button>
 
-        <p className="text-center text-xs text-black/55">
-          Prefer reading without a timer?{" "}
-          <a href="#study-sheet" className="font-semibold text-brand-primary hover:underline">
-            Browse all {questionCount} questions &amp; explanations below ↓
-          </a>
-        </p>
+        {studyHref && (
+          <p className="text-center text-xs text-black/55">
+            Prefer reading without a timer?{" "}
+            <Link
+              href={studyHref}
+              prefetch={false}
+              className="font-semibold text-brand-primary hover:underline"
+            >
+              Open Study Sheet &amp; Explanations →
+            </Link>
+          </p>
+        )}
       </div>
     </div>
   );

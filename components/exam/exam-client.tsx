@@ -43,12 +43,14 @@ export interface ExamClientProps {
   dataset: ExamDataset;
   initialMode?: ExamMode;
   reviewAttemptId?: string | null;
+  studyHref?: string;
 }
 
 export function ExamClient({
   dataset,
   initialMode: propInitialMode,
   reviewAttemptId: propReviewAttemptId,
+  studyHref,
 }: ExamClientProps) {
   const initialMode = propInitialMode || "practice";
   const reviewAttemptId = propReviewAttemptId || null;
@@ -419,6 +421,7 @@ export function ExamClient({
           questionCount={playableQuestions.length}
           defaultMode={mode}
           onStart={handleStartExam}
+          studyHref={studyHref}
         />
       </div>
     );
