@@ -2,8 +2,9 @@ import "@/app/globals.css";
 
 import type { Metadata } from "next";
 import { Fraunces, Manrope, Noto_Sans_Ethiopic } from "next/font/google";
-import { Analytics } from "@vercel/analytics/react";
-import { SpeedInsights } from "@vercel/speed-insights/next";
+// Uncomment to re-enable Vercel Analytics / Speed Insights (burns ~150K+ CDN requests/mo on Hobby):
+// import { Analytics } from "@vercel/analytics/react";
+// import { SpeedInsights } from "@vercel/speed-insights/next";
 import { PromoCard } from "@/components/ads/promo-card";
 import { SiteJsonLd } from "@/components/seo/site-jsonld";
 import { absoluteUrl, siteConfig } from "@/lib/seo/site";
@@ -80,19 +81,21 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en-ET" className={`${fraunces.variable} ${manrope.variable} ${ethiopic.variable}`}>
+      <head>
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9382356610653062"
+          crossOrigin="anonymous"
+        />
+      </head>
       <body className="page-shell relative">
         {children}
         <PromoCard />
         <SiteJsonLd />
-        <Analytics />
-        <SpeedInsights />
+        {/* <Analytics /> */}
+        {/* <SpeedInsights /> */}
+        <Script src="https://scripts.simpleanalyticscdn.com/latest.js" strategy="afterInteractive" />
       </body>
-      <Script src="https://scripts.simpleanalyticscdn.com/latest.js" />
-      <Script
-        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9382356610653062"
-        crossOrigin="anonymous"
-        strategy="afterInteractive"
-      />
     </html>
   );
 }

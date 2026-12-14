@@ -26,7 +26,7 @@ export function LandingFooter({ className }: { className?: string } = {}) {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8 text-left">
           {/* Brand & Mission */}
           <div className="md:col-span-2 space-y-3">
-            <Link href="/" className="inline-flex items-center gap-2">
+            <Link href="/" prefetch={false} className="inline-flex items-center gap-2">
               <SiteLogo size="sm" showWordmark={false} />
               <span className="font-display text-base font-bold text-brand-primaryDark">
                 Exit Exam Studio

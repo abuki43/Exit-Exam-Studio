@@ -7,7 +7,6 @@ import { ExamClient } from "@/components/exam/exam-client";
 import { LandingFooter } from "@/components/landing/landing-footer";
 import { PageHeader } from "@/components/ui/page-header";
 import { getExamMetaById, readExamDataset, readManifest } from "@/lib/data/generated";
-import type { ExamMode } from "@/lib/exam/types";
 import { absoluteUrl, buildPageMetadata } from "@/lib/seo/site";
 
 export const revalidate = 86400;
@@ -57,15 +56,10 @@ export async function generateMetadata({
 
 export default async function ExamPage({
   params,
-  searchParams,
 }: {
   params: Promise<{ examId: string }>;
-  searchParams?: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
   const { examId } = await params;
-  const sp = searchParams ? await searchParams : undefined;
-  const modeParam = typeof sp?.mode === "string" ? (sp.mode as ExamMode) : undefined;
-  const reviewParam = typeof sp?.review === "string" ? sp.review : undefined;
   const dataset = await readExamDataset(examId);
 
   if (!dataset) {
@@ -161,8 +155,6 @@ export default async function ExamPage({
           >
             <ExamClient
               dataset={dataset}
-              initialMode={modeParam}
-              reviewAttemptId={reviewParam}
               studyHref={`/exam/${dataset.meta.examId}/study`}
             />
           </Suspense>

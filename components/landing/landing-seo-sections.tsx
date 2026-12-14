@@ -177,6 +177,7 @@ export function LandingContentSections({ manifest }: { manifest?: Manifest | nul
             </div>
             <Link
               href="/departments"
+              prefetch={false}
               className="text-xs font-semibold text-brand-primary hover:underline flex items-center gap-1"
             >
               Browse all {departments.length} departments &rarr;

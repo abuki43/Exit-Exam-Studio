@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { useSearchParams } from "next/navigation";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useEffect, useMemo, useState, useCallback } from "react";
 
@@ -52,8 +53,12 @@ export function ExamClient({
   reviewAttemptId: propReviewAttemptId,
   studyHref,
 }: ExamClientProps) {
-  const initialMode = propInitialMode || "practice";
-  const reviewAttemptId = propReviewAttemptId || null;
+  const searchParams = useSearchParams();
+  const queryMode = searchParams.get("mode");
+  const resolvedMode: ExamMode | undefined =
+    propInitialMode ?? (queryMode === "practice" || queryMode === "test" ? queryMode : undefined);
+  const initialMode = resolvedMode || "practice";
+  const reviewAttemptId = propReviewAttemptId || searchParams.get("review") || null;
 
   const playableQuestions = useMemo(
     () => dataset.questions.filter((question) => question.isValid),
@@ -124,10 +129,10 @@ export function ExamClient({
 
   useEffect(() => {
     const prefs = readPreferences();
-    if (!propInitialMode) {
+    if (!resolvedMode) {
       setMode(prefs.defaultMode);
     }
-  }, [propInitialMode]);
+  }, [resolvedMode]);
 
   useEffect(() => {
     if (reviewAttemptId) {

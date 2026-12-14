@@ -48,7 +48,7 @@ export function LandingHero({
 
       {/* Top Navigation Header Row */}
       <header className="relative z-20 flex items-center justify-between px-5 pt-4 sm:px-8 sm:pt-6">
-        <Link href="/" className="flex items-center gap-2.5 transition opacity-90 hover:opacity-100">
+        <Link href="/" prefetch={false} className="flex items-center gap-2.5 transition opacity-90 hover:opacity-100">
           <SiteLogo size="sm" showWordmark={false} />
           <span className="font-display text-base font-bold tracking-tight text-brand-primaryDark sm:text-lg">
             Exit Exam Studio
