@@ -1,6 +1,6 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { BookOpen, CheckCircle2, Clock, GraduationCap, HelpCircle, Layers, Lightbulb } from "lucide-react";
+import { BookOpen, CheckCircle2, GraduationCap, HelpCircle, Layers, Lightbulb } from "lucide-react";
 import { ExamCard } from "@/components/catalog/exam-card";
 import { LandingFooter } from "@/components/landing/landing-footer";
 import { StructuredData } from "@/components/seo/structured-data";
@@ -65,6 +65,10 @@ export default async function DepartmentPage({
 
   const { department, exams } = data;
   const guide = getDepartmentGuide(department.name, department.slug);
+  const overviewParagraphs = guide.overview
+    .split(/\n\s*\n/)
+    .map((p) => p.trim())
+    .filter(Boolean);
   const pageUrl = absoluteUrl(`/departments/${department.slug}`);
 
   const breadcrumbSchema = {
@@ -145,45 +149,149 @@ export default async function DepartmentPage({
           </div>
         </section>
 
-        {/* Educational Content Section 1: Overview & Blueprint */}
+        {/* Educational Content Section 1: Overview & Dynamic Blueprint Metrics */}
         <section className="page-section mx-auto max-w-6xl space-y-10 my-12">
           <div className="panel p-6 sm:p-10 rounded-3xl border border-black/5 bg-white/80 space-y-6">
-            <div className="flex items-center gap-2.5 text-brand-primary">
-              <GraduationCap className="w-5 h-5" />
-              <span className="text-xs font-semibold uppercase tracking-wider">
-                National Curriculum & Assessment
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-2.5 text-brand-primary">
+                <GraduationCap className="w-5 h-5" aria-hidden="true" />
+                <span className="text-xs font-semibold uppercase tracking-wider">
+                  {guide.degreeTitle}
+                </span>
+              </div>
+              <span className="inline-flex items-center rounded-full border border-brand-primary/20 bg-brand-primary/5 px-3 py-1 text-[11px] font-semibold text-brand-primaryDark">
+                {guide.blueprintSource === "official-moe"
+                  ? "Official MoE Test Blueprint Summary"
+                  : "MoE Curriculum-Aligned Guide"}
               </span>
             </div>
 
-            <div>
+            <div className="space-y-3">
               <h2 className="font-display text-2xl font-bold text-brand-primaryDark">
                 About the {department.name} National Exit Examination
               </h2>
-              <p className="mt-3 text-sm text-black/75 leading-relaxed">
-                {guide.overview}
-              </p>
+              {overviewParagraphs.map((paragraph, idx) => (
+                <p key={idx} className="text-sm text-black/75 leading-relaxed">
+                  {paragraph}
+                </p>
+              ))}
             </div>
 
-            {/* Exam Blueprint Metrics */}
+            {/* Dynamic Exam & Blueprint Metrics */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-black/5">
               <div className="p-4 rounded-2xl bg-brand-surface/40 border border-black/5">
-                <span className="text-[11px] font-medium text-black/55 uppercase tracking-wide">Question Count</span>
-                <p className="text-xl font-bold text-brand-primaryDark mt-1">{guide.examFormat.totalQuestions} MCQs</p>
+                <span className="text-[11px] font-medium text-black/55 uppercase tracking-wide">
+                  Practice Bank
+                </span>
+                <p className="text-xl font-bold text-brand-primaryDark mt-1">
+                  {department.totalPlayableQuestions} Qs
+                </p>
+                <span className="text-[11px] text-black/55">
+                  {department.examCount} {department.examCount === 1 ? "exam set" : "exam sets"}
+                </span>
               </div>
               <div className="p-4 rounded-2xl bg-brand-surface/40 border border-black/5">
-                <span className="text-[11px] font-medium text-black/55 uppercase tracking-wide">Exam Duration</span>
-                <p className="text-xl font-bold text-brand-primaryDark mt-1">{guide.examFormat.durationMinutes} Minutes</p>
+                <span className="text-[11px] font-medium text-black/55 uppercase tracking-wide">
+                  Available Years
+                </span>
+                <p className="text-lg font-bold text-brand-primaryDark mt-1">
+                  {department.years.length > 0 ? department.years.join(", ") : "Latest"}
+                </p>
+                <span className="text-[11px] text-black/55">Ethiopian calendar</span>
               </div>
               <div className="p-4 rounded-2xl bg-brand-surface/40 border border-black/5">
-                <span className="text-[11px] font-medium text-black/55 uppercase tracking-wide">Passing Cut-off</span>
-                <p className="text-xl font-bold text-brand-primaryDark mt-1">{guide.examFormat.passingScorePercent}% (50/100)</p>
+                <span className="text-[11px] font-medium text-black/55 uppercase tracking-wide">
+                  Blueprint Scope
+                </span>
+                <p className="text-xl font-bold text-brand-primaryDark mt-1">
+                  {guide.totalCoreCourses
+                    ? `${guide.totalCoreCourses} Courses`
+                    : `${guide.themes.length} Themes`}
+                </p>
+                <span className="text-[11px] text-black/55">
+                  {guide.totalCreditHours ?? `${guide.themes.length} thematic areas`}
+                </span>
               </div>
               <div className="p-4 rounded-2xl bg-brand-surface/40 border border-black/5">
-                <span className="text-[11px] font-medium text-black/55 uppercase tracking-wide">Standard Delivery</span>
-                <p className="text-sm font-bold text-brand-primaryDark mt-1.5">Digital CBT (MoE)</p>
+                <span className="text-[11px] font-medium text-black/55 uppercase tracking-wide">
+                  MoE Pass Cut-off
+                </span>
+                <p className="text-xl font-bold text-brand-primaryDark mt-1">
+                  {guide.examFormat.passingScorePercent}% Minimum
+                </p>
+                <span className="text-[11px] text-black/55">
+                  {guide.examFormat.totalQuestions} items · {guide.examFormat.durationMinutes} min
+                </span>
               </div>
             </div>
           </div>
+
+          {/* Section 1B: MoE Blueprint Themes & Course Breakdown */}
+          {guide.themes.length > 0 && (
+            <div className="panel p-6 sm:p-10 rounded-3xl border border-black/5 bg-white/80 space-y-6">
+              <div className="space-y-1.5">
+                <div className="flex items-center gap-2 text-brand-primary">
+                  <BookOpen className="w-5 h-5" aria-hidden="true" />
+                  <span className="text-xs font-semibold uppercase tracking-wider">
+                    Blueprint Breakdown
+                  </span>
+                </div>
+                <h2 className="font-display text-xl sm:text-2xl font-bold text-brand-primaryDark">
+                  {department.name} Exam Themes &amp; Core Courses
+                </h2>
+                <p className="text-xs sm:text-sm text-black/65">
+                  Key thematic areas and undergraduate courses covered in the {department.name} exit
+                  examination
+                  {guide.themes.some((t) => typeof t.weightPercent === "number")
+                    ? ", with official MoE exam share weights."
+                    : "."}
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {guide.themes.map((theme, idx) => (
+                  <div
+                    key={idx}
+                    className="flex flex-col justify-between gap-3 rounded-2xl border border-black/10 bg-brand-surface/35 p-5"
+                  >
+                    <div className="space-y-2">
+                      <div className="flex flex-wrap items-start justify-between gap-2">
+                        <h3 className="font-display text-base font-bold text-brand-primaryDark">
+                          {idx + 1}. {theme.name}
+                        </h3>
+                        <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+                          {typeof theme.weightPercent === "number" && (
+                            <span className="rounded-full bg-brand-primary px-2.5 py-0.5 text-[11px] font-semibold text-white">
+                              {theme.weightPercent}% weight
+                            </span>
+                          )}
+                          {theme.creditHours && (
+                            <span className="rounded-full border border-brand-primary/20 bg-white/80 px-2.5 py-0.5 text-[11px] font-medium text-brand-primaryDark">
+                              {theme.creditHours}
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                      <p className="text-xs text-black/70 leading-relaxed">{theme.focusSummary}</p>
+                    </div>
+
+                    {theme.courses.length > 0 && (
+                      <div className="flex flex-wrap gap-1.5 pt-2 border-t border-black/5">
+                        {theme.courses.map((course, cIdx) => (
+                          <span
+                            key={cIdx}
+                            className="rounded-lg border border-black/10 bg-white/85 px-2.5 py-1 text-[11px] font-medium text-brand-primaryDark"
+                          >
+                            {course}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
 
           {/* Section 2: Core Competency Domains & Preparation Strategy */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
